@@ -4,18 +4,34 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 1.5rem 0;
+  padding: 1.2rem 0;
   transition: var(--transition);
 }
 
 .header.sticky {
-  padding: 1rem 0;
+  padding: 0.85rem 0;
+}
+
+.scroll-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #8B5CF6);
+  transition: width 0.08s linear;
 }
 
 .header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.5rem;
 }
 
 .logo a {
@@ -31,21 +47,28 @@
 
 .nav-list {
   display: flex;
-  gap: 2rem;
+  gap: 1.85rem;
 }
 
 .nav-link {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
   position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-text);
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: -2px;
   left: 0;
   width: 0%;
   height: 2px;
@@ -53,37 +76,107 @@
   transition: width var(--transition);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 100%;
 }
 
-.theme-toggle {
-  font-size: 1.25rem;
-  background: rgba(255, 255, 255, 0.1);
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.saved-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.header-cta {
+  padding: 0.52rem 1rem;
+  font-size: 0.82rem;
+}
+
+.theme-toggle,
+.mobile-menu-toggle {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: var(--transition);
 }
 
-.theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: rotate(15deg);
+.theme-toggle:hover,
+.mobile-menu-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
 }
 
-[data-theme='light'] .theme-toggle {
-  background: rgba(0, 0, 0, 0.05);
+.mobile-menu-toggle {
+  display: none;
 }
 
-[data-theme='light'] .theme-toggle:hover {
-  background: rgba(0, 0, 0, 0.1);
+.mobile-drawer {
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 1.75rem 1.5rem;
+  animation: drawerDrop 0.2s ease-out forwards;
 }
 
-@media (max-width: 768px) {
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+@keyframes drawerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
   .nav {
-    display: none; /* In a real app, we'd add a mobile hamburger menu */
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-cta,
+  .saved-pill {
+    display: none;
   }
 }
